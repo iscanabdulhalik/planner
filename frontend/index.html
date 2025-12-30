@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Günlük görevler, haftalık ve aylık hedefler için kişisel planlayıcı">
+  <title>Planner | Görev Planlayıcı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-header">
+        <svg class="login-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <h1>Planner</h1>
+        <p>Giriş yapın</p>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">Kullanıcı Adı</label>
+          <input type="text" id="loginUsername" required placeholder="admin" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Şifre</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <div id="loginError" class="login-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Giriş Yap</button>
+      </form>
+      <p class="login-hint">Varsayılan: admin / planner123</p>
+    </div>
+  </div>
+
+  <div class="app" style="display:none;">
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span class="logo-text">Planner</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <ul class="nav-list">
+        <li>
+          <button class="nav-item active" data-tab="planner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            <span>Planlayıcı</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-tab="reminders">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Hatırlatıcılar</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item" data-tab="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>Ayarlar</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="themeToggle">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button class="logout-btn" id="logoutBtn" title="Çıkış">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button class="menu-btn" id="menuBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <h1 class="mobile-title">Planner</h1>
+      <button class="theme-toggle-mobile" id="themeToggleMobile">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Unified Planner Tab -->
+      <section class="tab-content active" id="tab-planner">
+        <div class="page-header">
+          <div class="header-info">
+            <h1 class="page-title">Planlayıcı</h1>
+            <p class="page-date" id="currentDate"></p>
+          </div>
+        </div>
+
+        <div class="planner-grid">
+          <!-- Daily Tasks Column -->
+          <div class="planner-column">
+            <div class="column-header">
+              <div class="column-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <span>Günlük Görevler</span>
+              </div>
+              <button class="btn-icon-add" id="addTaskBtn" title="Görev Ekle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </button>
+            </div>
+            <div class="column-content">
+              <div class="task-list" id="pendingTasks"></div>
+              <div class="completed-toggle" id="completedToggle">
+                <span>Tamamlananlar</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+              <div class="task-list completed-list hidden" id="completedTasks"></div>
+            </div>
+          </div>
+
+          <!-- Weekly Goals Column -->
+          <div class="planner-column">
+            <div class="column-header">
+              <div class="column-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                <span>Haftalık Hedefler</span>
+              </div>
+              <button class="btn-icon-add" id="addWeeklyGoalBtn" title="Hedef Ekle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </button>
+            </div>
+            <div class="column-content">
+              <div class="goals-list" id="weeklyGoals"></div>
+            </div>
+          </div>
+
+          <!-- Monthly Goals Column -->
+          <div class="planner-column">
+            <div class="column-header">
+              <div class="column-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>Aylık Hedefler</span>
+              </div>
+              <button class="btn-icon-add" id="addMonthlyGoalBtn" title="Hedef Ekle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </button>
+            </div>
+            <div class="column-content">
+              <div class="goals-list" id="monthlyGoals"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reminders Tab -->
+      <section class="tab-content" id="tab-reminders">
+        <div class="page-header">
+          <div class="header-info">
+            <h1 class="page-title">Hatırlatıcılar</h1>
+            <p class="page-subtitle">E-posta ile hatırlatma al</p>
+          </div>
+          <button class="btn btn-primary" id="addReminderBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Hatırlatıcı Ekle</span>
+          </button>
+        </div>
+        <div class="reminders-container" id="remindersList"></div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section class="tab-content" id="tab-settings">
+        <div class="page-header">
+          <div class="header-info">
+            <h1 class="page-title">Ayarlar</h1>
+            <p class="page-subtitle">SMTP ve hesap ayarları</p>
+          </div>
+        </div>
+
+        <div class="settings-container">
+          <!-- SMTP Card -->
+          <div class="settings-card">
+            <div class="card-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <div>
+                <h3 class="card-title">SMTP Ayarları</h3>
+                <p class="card-description">E-posta hatırlatıcıları için sunucu bilgilerini girin</p>
+              </div>
+            </div>
+            
+            <form id="smtpForm" class="settings-form">
+              <div class="form-group">
+                <label for="smtp_host">SMTP Sunucusu</label>
+                <input type="text" id="smtp_host" name="smtp_host" placeholder="mail.domain.com">
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="smtp_port">Port</label>
+                  <input type="number" id="smtp_port" name="smtp_port" placeholder="25, 465, 587">
+                </div>
+                <div class="form-group">
+                  <label for="smtp_secure">Güvenlik</label>
+                  <select id="smtp_secure" name="smtp_secure">
+                    <option value="false">Yok / STARTTLS</option>
+                    <option value="true">SSL/TLS</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <input type="checkbox" id="smtp_tls" name="smtp_tls" value="false"> 
+                  Sertifika doğrulamasını atla (self-signed için)
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label for="smtp_user">Kullanıcı Adı (opsiyonel)</label>
+                <input type="text" id="smtp_user" name="smtp_user" placeholder="user@domain.com">
+              </div>
+
+              <div class="form-group">
+                <label for="smtp_pass">Şifre (opsiyonel)</label>
+                <input type="password" id="smtp_pass" name="smtp_pass" placeholder="••••••••">
+              </div>
+
+              <div class="form-group">
+                <label for="smtp_from">Gönderen Adres</label>
+                <input type="email" id="smtp_from" name="smtp_from" placeholder="noreply@domain.com">
+              </div>
+
+              <div class="form-group">
+                <label for="reminder_email">Hatırlatıcı E-posta Adresi</label>
+                <input type="email" id="reminder_email" name="reminder_email" placeholder="you@email.com">
+                <small>Hatırlatıcılar bu adrese gönderilecek</small>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                  Kaydet
+                </button>
+                <button type="button" class="btn btn-secondary" id="testSmtpBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  Test Et
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Account Card -->
+          <div class="settings-card" style="margin-top:24px;">
+            <div class="card-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <div>
+                <h3 class="card-title">Hesap Ayarları</h3>
+                <p class="card-description">Giriş bilgilerinizi değiştirin</p>
+              </div>
+            </div>
+            
+            <form id="accountForm" class="settings-form">
+              <div class="form-group">
+                <label for="acc_current">Mevcut Şifre</label>
+                <input type="password" id="acc_current" required placeholder="••••••••">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="acc_username">Yeni Kullanıcı Adı</label>
+                  <input type="text" id="acc_username" placeholder="admin">
+                </div>
+                <div class="form-group">
+                  <label for="acc_password">Yeni Şifre</label>
+                  <input type="password" id="acc_password" placeholder="••••••••">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Güncelle</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Yeni Görev</h2>
+        <button class="modal-close" id="modalClose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/goals.js"></script>
+  <script src="js/reminders.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
