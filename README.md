@@ -19,11 +19,6 @@ npm start
 # -> http://localhost:3000
 ```
 
-## Varsayılan Giriş
-
-- **Kullanıcı:** admin
-- **Şifre:** planner123
-
 ## Render'a Deploy
 
 ### 1. GitHub'a Push
