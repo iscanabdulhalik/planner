@@ -1,7 +1,18 @@
 const Database = require('better-sqlite3');
 const path = require('path');
+const fs = require('fs');
 
-const dbPath = path.join(__dirname, 'planner.db');
+// Use persistent disk path on Render, local path otherwise
+const dataDir = process.env.NODE_ENV === 'production' 
+  ? '/opt/render/project/src/backend/data'
+  : __dirname;
+
+// Ensure data directory exists
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
+}
+
+const dbPath = path.join(dataDir, 'planner.db');
 const db = new Database(dbPath);
 
 // Enable WAL mode for better performance

@@ -11,13 +11,10 @@ Self-hosted görev planlama uygulaması. Günlük görevler, haftalık/aylık he
 - 🌙 Koyu/Açık tema
 - 📱 Responsive tasarım
 
-## Kurulum
+## Yerel Kurulum
 
 ```bash
-# Bağımlılıkları yükle
 cd backend && npm install
-
-# Sunucuyu başlat
 npm start
 # -> http://localhost:3000
 ```
@@ -27,39 +24,45 @@ npm start
 - **Kullanıcı:** admin
 - **Şifre:** planner123
 
-Ayarlar sayfasından değiştirebilirsiniz.
+## Render'a Deploy
+
+### 1. GitHub'a Push
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git remote add origin <your-repo-url>
+git push -u origin main
+```
+
+### 2. Render Dashboard
+
+1. [render.com](https://render.com) → New → Web Service
+2. GitHub repo'nu bağla
+3. Ayarlar:
+   - **Build Command:** `cd backend && npm install`
+   - **Start Command:** `cd backend && npm start`
+   - **Environment:** Node
+4. **Disk ekle** (önemli!):
+   - Name: `planner-data`
+   - Mount Path: `/opt/render/project/src/backend/data`
+   - Size: 1 GB
+5. Deploy!
+
+> ⚠️ **Disk olmadan veriler kaybolur!** Free plan'da disk ücretlidir ($0.25/GB/ay).
+
+### Alternatif: Blueprint ile
+
+`render.yaml` dosyası hazır. Render Dashboard'da "New → Blueprint" seçip repo'yu bağla.
 
 ## SMTP Ayarları
 
-Ayarlar sayfasından SMTP bilgilerinizi girin:
-- Host, Port
-- SSL/TLS veya STARTTLS
-- Kullanıcı adı/şifre (opsiyonel)
+Giriş yaptıktan sonra Ayarlar sayfasından:
+- SMTP Host, Port
+- SSL/TLS seçeneği
+- Kullanıcı/Şifre
 - Hatırlatıcı e-posta adresi
-
-## ⚠️ Vercel Dağıtımı
-
-> **Önemli:** Vercel serverless ortamıdır ve SQLite kalıcı depolama desteklemez. Her deploy'da veriler sıfırlanır.
-
-Kalıcı veri için alternatifler:
-1. **VPS/Sunucu:** DigitalOcean, Hetzner, vb. üzerinde self-host
-2. **Railway/Render:** Kalıcı disk desteği var
-3. **Veritabanı değişikliği:** PostgreSQL (Supabase, Neon) veya MongoDB Atlas
-
-### VPS Kurulumu (Önerilen)
-
-```bash
-# Sunucuya klonla
-git clone <repo> && cd planner
-
-# Bağımlılıkları yükle
-cd backend && npm install
-
-# PM2 ile başlat (production)
-npm install -g pm2
-pm2 start server.js --name planner
-pm2 save
-```
 
 ## Lisans
 
